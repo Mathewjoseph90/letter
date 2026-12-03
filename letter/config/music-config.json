@@ -1,0 +1,22 @@
+{
+  "masterVolume": 1.0,
+  "crossfadeSeconds": 3,
+  "tracks": [
+    { "id": "t2", "title": "# Punchiri", "src": "assets/music/track2.mp3", "start": 0, "end": 60, "enabled": true },
+    { "id": "t3", "title": "Phir Bhi Tumko Chaahunga", "src": "assets/music/track3.mp3", "start": 0, "end": 60, "volume": 0.81, "enabled": true },
+    { "id": "t4", "title": "Snehidhane", "src": "assets/music/track4.mp3", "start": 0, "end": 60, "volume": 0.53, "enabled": true },
+    { "id": "t5", "title": "Vaseegara (Minnale)", "src": "assets/music/track5.mp3", "start": 0, "end": 60, "volume": 0.73, "enabled": true },
+    { "id": "t7", "title": "Pachai Nirame", "src": "assets/music/track6.mp3", "start": 0, "end": 60, "volume": 1.0, "enabled": true },
+    { "id": "t8", "title": "Kannukulla", "src": "assets/music/track7.mp3", "start": 0, "end": 60, "enabled": true },
+    { "id": "t9", "title": "Final track", "src": "assets/music/track8.mp3", "start": 0, "end": 60, "enabled": true }
+  ],
+  "queueOrder": ["t2", "t3", "t4", "t5", "t7", "t8", "t9"],
+  "scenes": {
+    "slide1": { "mode": "auto", "songId": null, "start": null, "end": null, "afterClip": "resumeQueue", "duckDuringVideo": false },
+    "slide2": { "mode": "auto", "songId": null, "start": null, "end": null, "afterClip": "resumeQueue", "duckDuringVideo": false },
+    "slide3": { "mode": "auto", "songId": null, "start": null, "end": null, "afterClip": "resumeQueue", "duckDuringVideo": false },
+    "slide4": { "mode": "auto", "songId": null, "start": null, "end": null, "afterClip": "resumeQueue", "duckDuringVideo": false },
+    "password": { "mode": "auto", "songId": null, "start": null, "end": null, "afterClip": "resumeQueue", "duckDuringVideo": false },
+    "letter": { "mode": "auto", "songId": null, "start": null, "end": null, "afterClip": "resumeQueue", "duckDuringVideo": false }
+  }
+}

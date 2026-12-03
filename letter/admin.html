@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2D211D">
+  <meta name="robots" content="noindex">
+  <title>Music settings · Letter for Asiya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="audio-engine.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <section class="admin-lock" id="admin-lock" aria-labelledby="admin-lock-title">
+      <p class="admin-kicker">Private music settings</p>
+      <h1 id="admin-lock-title">A quiet control room</h1>
+      <p>Enter the admin password to edit the music that follows the letter.</p>
+      <form class="admin-lock-form" id="admin-login">
+        <label for="admin-password">Admin password
+          <input id="admin-password" type="password" autocomplete="current-password" required>
+        </label>
+        <p class="admin-error" id="admin-error" aria-live="polite"></p>
+        <button class="button button-primary" type="submit">Unlock settings</button>
+      </form>
+      <p class="soft-lock-note">This static page uses a soft lock, not server-side authorization.</p>
+    </section>
+
+    <section id="admin-app" hidden>
+      <header class="admin-header">
+        <div>
+          <p class="admin-kicker">Letter for Asiya · Music room</p>
+          <h1>Music settings</h1>
+          <p>Shape the soundtrack gently. Nothing changes on the live site until you download and redeploy.</p>
+        </div>
+        <button class="button button-quiet" id="lock-admin" type="button">Lock this page</button>
+      </header>
+      <aside class="draft-banner" role="status">Draft saved on this device only. Download music-config.json and redeploy so the live site uses these changes.</aside>
+      <nav class="admin-nav" aria-label="Music settings sections">
+        <a href="#library">Song library</a><a href="#queue">Queue order</a><a href="#scenes">Slide music</a><a href="#publish">Global &amp; publish</a>
+      </nav>
+
+      <section class="admin-section" id="library" aria-labelledby="library-title">
+        <div class="section-heading">
+          <div><h2 id="library-title">Song library &amp; clip editor</h2><p>Choose just the part of each song you want to keep.</p></div>
+        </div>
+        <div class="song-layout">
+          <div>
+            <div class="song-list" id="song-list" aria-label="Song library"></div>
+            <form class="add-song" id="add-song-form">
+              <label>Song title<input name="title" placeholder="A song to remember" required></label>
+              <label>File path<input name="src" placeholder="assets/music/track10.mp3" required></label>
+              <button class="button button-quiet" type="submit">Add song</button>
+            </form>
+          </div>
+          <div class="editor-box" id="song-editor">
+            <h3 id="selected-title">Choose a song</h3>
+            <p class="admin-helper" id="selected-path">Select a track from the library to edit its clip.</p>
+            <div class="seek-row">
+              <label for="seek-slider">Seek through the track</label>
+              <input id="seek-slider" type="range" min="0" max="0" step="0.1" value="0" disabled>
+              <div class="time-readout"><span id="time-mmss">00:00</span><span id="time-seconds">0.0 sec</span></div>
+            </div>
+            <div class="inline-controls">
+              <button class="button button-quiet" id="play-song" type="button" disabled>Play</button>
+              <button class="button button-quiet" id="pause-song" type="button" disabled>Pause</button>
+              <button class="button button-quiet" id="set-start" type="button" disabled>Set START here</button>
+              <button class="button button-quiet" id="set-end" type="button" disabled>Set END here</button>
+              <button class="button button-primary" id="preview-clip" type="button" disabled>Preview clip</button>
+            </div>
+            <div class="form-row" style="margin-top:1rem">
+              <label>Clip start (seconds)<input id="clip-start" type="number" min="0" step="0.1" disabled></label>
+              <label>Clip end (seconds)<input id="clip-end" type="number" min="0.1" step="0.1" disabled></label>
+            </div>
+            <button class="button button-quiet" id="delete-song" type="button" disabled style="margin-top:1rem">Delete selected song</button>
+            <p class="admin-helper">For each track, choose a start and end so the site never plays outside that excerpt.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="queue" aria-labelledby="queue-title">
+        <div class="section-heading">
+          <div><h2 id="queue-title">Queue order</h2><p>The enabled songs loop forever, in the order shown.</p></div>
+          <p class="admin-helper" id="loop-length">Loop length: —</p>
+        </div>
+        <ol class="queue-list" id="queue-list" aria-label="Reorderable music queue"></ol>
+        <div class="global-buttons">
+          <button class="button button-quiet" id="play-queue" type="button">Play queue from the top</button>
+          <button class="button button-quiet" id="skip-queue" type="button">Skip to next</button>
+        </div>
+      </section>
+
+      <section class="admin-section" id="scenes" aria-labelledby="scenes-title">
+        <div class="section-heading">
+          <div><h2 id="scenes-title">Slide music</h2><p>Auto keeps the current queue moving; Song and Silence are optional scene-specific choices.</p></div>
+        </div>
+        <div class="scene-list" id="scene-list"></div>
+      </section>
+
+      <section class="admin-section" id="publish" aria-labelledby="publish-title">
+        <div class="section-heading">
+          <div><h2 id="publish-title">Global &amp; publish</h2><p>Listen through, save a local draft, then export the configuration for deployment.</p></div>
+        </div>
+        <div class="global-controls">
+          <div class="admin-panel">
+            <h3>Sound level &amp; fades</h3>
+            <label for="master-volume">Master volume <span id="volume-label">100%</span>
+              <input id="master-volume" type="range" min="0" max="1" step="0.01" value="1">
+            </label>
+            <p class="admin-helper">Phone volume still controls the final loudness.</p>
+            <label style="margin-top:1rem">Crossfade length (seconds)
+              <input id="crossfade-length" type="number" min="0" max="12" step="0.5" value="3">
+            </label>
+          </div>
+          <div class="admin-panel">
+            <h3>Preview the whole site flow</h3>
+            <p class="admin-helper">Move through all six moments with Next and Back; each moment applies its own music rule.</p>
+            <div class="global-buttons">
+              <button class="button button-quiet" id="flow-back" type="button">← Back</button>
+              <button class="button button-primary" id="flow-start" type="button">Start preview</button>
+              <button class="button button-quiet" id="flow-next" type="button">Next →</button>
+            </div>
+            <p class="flow-status" id="flow-status" aria-live="polite"></p>
+          </div>
+          <div class="admin-panel">
+            <h3>Download &amp; share settings</h3>
+            <div class="global-buttons">
+              <button class="button button-primary" id="download-config" type="button">Download music-config.json</button>
+              <button class="button button-quiet" id="copy-config" type="button">Copy config as text</button>
+              <label class="button button-quiet" for="import-config">Import config from file</label>
+              <input id="import-config" type="file" accept="application/json,.json" hidden>
+              <button class="button button-quiet" id="reset-config" type="button">Reset to defaults</button>
+            </div>
+            <textarea class="config-textarea" id="config-text" aria-label="Configuration JSON" readonly></textarea>
+            <p class="toast" id="admin-toast" aria-live="polite"></p>
+          </div>
+          <div class="admin-panel">
+            <h3>Important before sharing</h3>
+            <p class="admin-helper">Draft edits stay on this device. Download the file, replace <code>config/music-config.json</code> in your project, and redeploy. Keep <code>admin.html</code> out of the deployed folder if you want to use the editor locally only.</p>
+          </div>
+        </div>
+      </section>
+      <footer class="admin-footer">A static-page password is only a soft lock; it is not authorization. Do not put sensitive information in a static site.</footer>
+    </section>
+  </main>
+</body>
+</html>

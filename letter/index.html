@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2D211D">
+  <meta name="description" content="A birthday letter for Asiya.">
+  <title>Letter for Asiya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="audio-engine.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body class="visitor-page">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <button class="mute-button" type="button" aria-label="Mute music" aria-pressed="false" hidden>
+    <span aria-hidden="true">♫</span><span class="mute-label">Sound on</span>
+  </button>
+  <div class="now-playing" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="visitor-shell">
+    <section class="screen welcome-screen is-active" data-screen="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-mark" aria-hidden="true">a quiet keepsake <span>✦</span></div>
+      <div class="welcome-copy">
+        <p class="eyebrow">A little something, kept for you</p>
+        <h1 id="welcome-title">Letter for <em>Asiya</em></h1>
+        <p class="welcome-note">Some memories stay softly, long after the moment has passed.</p>
+      </div>
+      <button class="button button-primary begin-button" type="button">Tap to begin <span aria-hidden="true">↗</span></button>
+      <p class="welcome-footnote">Take all the time you need</p>
+    </section>
+
+    <section class="screen memory-screen" data-screen="memory" aria-label="A few memories" hidden>
+      <div class="memory-topline">
+        <span class="eyebrow">A few little moments</span>
+        <div class="progress-dots" aria-label="Memory progress"></div>
+      </div>
+      <div class="memory-layout">
+        <div class="media-stage">
+          <div class="media-placeholder" role="status" hidden>
+            <span class="placeholder-star" aria-hidden="true">✦</span>
+            <p>This little memory is taking a moment.</p>
+            <span>Its words are here, even if its picture isn't.</span>
+          </div>
+          <video class="memory-video" aria-label="Memory video" playsinline controls muted preload="metadata" hidden></video>
+          <img class="memory-photo" alt="A birthday memory" hidden>
+          <button class="video-play" type="button" aria-label="Play memory video" hidden><span aria-hidden="true">▶</span></button>
+          <span class="media-caption">A memory, just for you</span>
+        </div>
+        <div class="memory-note">
+          <p class="note-kicker">A moment to keep</p>
+          <span class="note-index"></span>
+          <p class="slide-description" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="memory-actions">
+        <button class="button button-quiet back-button" type="button">← Back</button>
+        <button class="button button-primary next-button" type="button">Next <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="screen password-screen" data-screen="password" aria-labelledby="password-title" hidden>
+      <div class="lock-emblem" aria-hidden="true">♡</div>
+      <p class="eyebrow">One last little pause</p>
+      <h2 id="password-title">This letter is protected <span aria-hidden="true">🔒</span></h2>
+      <p class="password-intro">Just a small word between you and what I wanted to say.</p>
+      <form class="password-form">
+        <label class="sr-only" for="letter-password">Password</label>
+        <input id="letter-password" name="password" type="password" autocomplete="off" placeholder="A word only you would know" required>
+        <p class="password-hint">A little hint: it’s your name.</p>
+        <p class="password-message" aria-live="polite"></p>
+        <button class="button button-primary" type="submit">Open the letter <span aria-hidden="true">→</span></button>
+      </form>
+      <button class="button button-quiet password-back" type="button">← Back to the memories</button>
+    </section>
+
+    <section class="screen letter-screen" data-screen="letter" aria-label="Your letter" hidden>
+      <div class="letter-intro">
+        <p class="eyebrow">For a birthday, and for all the days after</p>
+        <span class="letter-flourish" aria-hidden="true">✦</span>
+      </div>
+      <article class="letter-paper" aria-labelledby="letter-title">
+        <div class="paper-topline"><span>kept with care</span><span aria-hidden="true">✧</span></div>
+        <h2 id="letter-title"></h2>
+        <div class="letter-copy"></div>
+        <p class="letter-closing"></p>
+        <button class="button button-quiet replay-button" type="button">↶ Replay from the beginning</button>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
